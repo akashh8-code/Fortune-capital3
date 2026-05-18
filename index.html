@@ -1,0 +1,1826 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Fortune Capital">
+<meta name="theme-color" content="#0a0a0a">
+<title>Fortune Capital — Easy Gold Loan</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{
+  --bg:#0d0d0d;--bg2:#161616;--bg3:#1e1e1e;--bg4:#252525;
+  --red:#8B1A1A;--red2:#a52020;--gold:#D4A017;--gold2:#f0b429;
+  --green:#1a6b3c;--green2:#22c55e;
+  --blue:#1d4ed8;--blue2:#60a5fa;
+  --text:#f0f0f0;--text2:#a0a0a0;--text3:#666;
+  --border:#2a2a2a;--border2:#333;
+  --radius:14px;--radius2:10px;--radius3:20px;
+}
+body{
+  font-family:'DM Sans',sans-serif;
+  background:var(--bg);color:var(--text);
+  min-height:100vh;max-width:430px;margin:0 auto;
+  padding-bottom:90px;overflow-x:hidden;
+}
+/* HEADER */
+.header{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:14px 16px;position:sticky;top:0;z-index:100;
+  background:rgba(13,13,13,0.95);backdrop-filter:blur(12px);
+  border-bottom:0.5px solid var(--border);
+}
+.header-brand{display:flex;align-items:center;gap:10px}
+.logo{
+  width:40px;height:40px;border-radius:10px;
+  background:var(--red);display:flex;align-items:center;justify-content:center;
+  border:1px solid rgba(255,255,255,0.1);overflow:hidden;padding:3px;
+}
+.logo img{width:100%;height:100%;object-fit:contain;}
+.brand-name{font-size:15px;font-weight:600;color:var(--text);line-height:1.1}
+.brand-sub{font-size:10px;font-weight:500;color:var(--gold);letter-spacing:1.5px;text-transform:uppercase}
+.bell-btn{
+  width:36px;height:36px;border-radius:50%;background:var(--bg3);
+  border:0.5px solid var(--border2);display:flex;align-items:center;justify-content:center;
+  color:var(--text2);font-size:16px;cursor:pointer;
+}
+
+/* TABS */
+.tabs{
+  display:flex;position:fixed;bottom:0;left:50%;transform:translateX(-50%);
+  width:100%;max-width:430px;
+  background:rgba(13,13,13,0.97);backdrop-filter:blur(12px);
+  border-top:0.5px solid var(--border2);z-index:100;padding:8px 0 20px;
+}
+.tab{
+  flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;
+  font-size:10px;font-weight:500;letter-spacing:.5px;color:var(--text3);
+  cursor:pointer;padding:4px 0;transition:color .2s;
+}
+.tab.active{color:var(--gold)}
+.tab-icon{font-size:20px;line-height:1}
+.tab svg{width:22px;height:22px;stroke-width:1.5;fill:none;stroke:currentColor}
+
+/* PAGES */
+.page{display:none;padding:16px}
+.page.active{display:block}
+
+/* CARDS */
+.card{
+  background:var(--bg2);border:0.5px solid var(--border);
+  border-radius:var(--radius);padding:16px;margin-bottom:12px;
+}
+.card-red{background:linear-gradient(135deg,#5a0f0f,#7a1515);border-color:#8B1A1A}
+.card-green{background:linear-gradient(135deg,#0a2d1a,#123d22);border-color:#1a6b3c}
+
+.section-title{
+  font-size:11px;font-weight:600;letter-spacing:1.8px;text-transform:uppercase;
+  color:var(--gold);display:flex;align-items:center;gap:6px;margin-bottom:14px;
+}
+
+/* INPUT ROWS */
+.input-row{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:12px 0;border-bottom:0.5px solid var(--border);
+}
+.input-row:last-child{border-bottom:none}
+.input-label{font-size:14px;font-weight:500;color:var(--text)}
+.input-sub{font-size:11px;color:var(--text3);margin-top:1px}
+.input-ctrl{display:flex;align-items:center;gap:6px}
+.ctrl-btn{
+  width:30px;height:30px;border-radius:8px;background:var(--bg4);
+  border:0.5px solid var(--border2);color:var(--text);font-size:18px;
+  display:flex;align-items:center;justify-content:center;cursor:pointer;
+  transition:background .15s;user-select:none;line-height:1;
+}
+.ctrl-btn:active{background:var(--bg3)}
+.ctrl-input{
+  width:90px;height:36px;border-radius:9px;
+  background:var(--bg3);border:1.5px solid var(--gold);
+  color:var(--text);font-size:14px;font-weight:500;
+  text-align:center;font-family:'DM Mono',monospace;
+  outline:none;
+}
+.ctrl-unit{font-size:13px;color:var(--text2);font-weight:500}
+
+/* RESULT BARS */
+.result-bar-row{margin-bottom:14px}
+.result-bar-label{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.result-bar-name{font-size:13px;color:var(--text2)}
+.result-bar-val{font-size:13px;font-weight:600;color:var(--text)}
+.result-badge{
+  font-size:10px;font-weight:700;padding:2px 7px;border-radius:20px;margin-left:6px;
+}
+.badge-gold{background:rgba(212,160,23,.2);color:var(--gold2)}
+.badge-green{background:rgba(34,197,94,.15);color:var(--green2)}
+.badge-red{background:rgba(139,26,26,.4);color:#e88}
+.badge-blue{background:rgba(96,165,250,.15);color:var(--blue2)}
+.bar-track{height:5px;background:var(--bg4);border-radius:3px;overflow:hidden}
+.bar-fill{height:100%;border-radius:3px;transition:width .4s cubic-bezier(.4,0,.2,1)}
+.bar-gold{background:var(--gold2)}
+.bar-green{background:var(--green2)}
+.bar-red{background:#e55}
+.bar-blue{background:var(--blue2)}
+
+/* METRIC CARDS */
+.metrics{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.metric{
+  background:var(--bg3);border:0.5px solid var(--border);
+  border-radius:var(--radius2);padding:12px;
+}
+.metric-lbl{font-size:9px;font-weight:600;letter-spacing:1.5px;color:var(--text3);text-transform:uppercase;margin-bottom:6px;display:flex;align-items:center;gap:4px}
+.metric-val{font-size:22px;font-weight:700;color:var(--gold2);line-height:1}
+.metric-sub{font-size:10px;color:var(--text3);margin-top:3px;font-family:'DM Mono',monospace}
+
+/* CIRCLE YIELD */
+.circle-wrap{position:relative;width:72px;height:72px}
+.circle-wrap svg{transform:rotate(-90deg)}
+.circle-label{
+  position:absolute;inset:0;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+}
+.circle-pct{font-size:16px;font-weight:700;color:var(--gold2);line-height:1}
+.circle-txt{font-size:8px;color:var(--text2);letter-spacing:.5px}
+
+/* ─── MAX LOAN / REQUIRED AMOUNT CARD ───────────────────── */
+.loan-eligibility-card{
+  background:var(--bg2);border:0.5px solid var(--border);
+  border-radius:var(--radius);padding:16px;margin-bottom:12px;
+}
+.ltv-band{
+  display:flex;justify-content:space-between;align-items:center;
+  background:rgba(212,160,23,.06);border:0.5px solid rgba(212,160,23,.25);
+  border-radius:10px;padding:12px 14px;margin-bottom:12px;
+}
+.ltv-band-left{}
+.ltv-band-lbl{font-size:9px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--text3);margin-bottom:3px}
+.ltv-band-val{font-size:22px;font-weight:700;color:var(--gold2);font-family:'DM Mono',monospace;line-height:1}
+.ltv-band-sub{font-size:10px;color:var(--text3);margin-top:2px;font-family:'DM Mono',monospace}
+.ltv-band-badge{
+  font-size:13px;font-weight:700;padding:6px 14px;border-radius:20px;
+  background:rgba(212,160,23,.2);color:var(--gold2);border:0.5px solid rgba(212,160,23,.4);
+}
+
+/* Required amount section */
+.req-section{margin-top:4px}
+.req-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.req-title{font-size:12px;font-weight:600;color:var(--text)}
+.req-max-label{font-size:10px;color:var(--text3)}
+.req-max-label span{color:var(--gold2);font-weight:600;font-family:'DM Mono',monospace}
+
+.req-input-row{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.req-input{
+  flex:1;height:44px;border-radius:10px;
+  background:var(--bg3);border:1.5px solid var(--blue2);
+  color:var(--text);font-size:16px;font-weight:600;
+  text-align:center;font-family:'DM Mono',monospace;
+  outline:none;padding:0 10px;
+}
+.req-input:focus{border-color:var(--gold)}
+.req-ctrl-btn{
+  width:36px;height:44px;border-radius:10px;background:var(--bg4);
+  border:0.5px solid var(--border2);color:var(--text);font-size:20px;
+  display:flex;align-items:center;justify-content:center;cursor:pointer;
+  transition:background .15s;user-select:none;
+}
+.req-ctrl-btn:active{background:var(--bg3)}
+
+/* Progress bar for required amount */
+.req-progress-wrap{margin-bottom:12px}
+.req-progress-labels{display:flex;justify-content:space-between;align-items:center;margin-bottom:5px}
+.req-progress-pct{font-size:11px;font-weight:700;color:var(--blue2)}
+.req-progress-info{font-size:10px;color:var(--text3)}
+.req-bar-track{
+  height:10px;background:var(--bg4);border-radius:5px;
+  overflow:hidden;position:relative;
+}
+.req-bar-fill{
+  height:100%;border-radius:5px;
+  transition:width .4s cubic-bezier(.4,0,.2,1), background .3s;
+}
+.req-bar-full{background:linear-gradient(90deg,var(--gold),var(--gold2))}
+.req-bar-high{background:linear-gradient(90deg,var(--green),var(--green2))}
+.req-bar-mid{background:linear-gradient(90deg,#2563eb,var(--blue2))}
+.req-bar-low{background:linear-gradient(90deg,#7c3aed,#a855f7)}
+.req-bar-ends{display:flex;justify-content:space-between;margin-top:4px;font-size:9px;color:var(--text3);font-family:'DM Mono',monospace}
+
+/* Quick-set buttons */
+.req-quick-btns{display:flex;gap:6px;margin-bottom:12px}
+.req-quick-btn{
+  flex:1;height:30px;border-radius:8px;font-size:11px;font-weight:700;
+  border:0.5px solid var(--border2);background:var(--bg3);color:var(--text3);
+  display:flex;align-items:center;justify-content:center;cursor:pointer;
+  transition:all .15s;
+}
+.req-quick-btn:active{background:var(--bg4)}
+.req-quick-btn.sel{background:rgba(96,165,250,.15);color:var(--blue2);border-color:var(--blue2)}
+
+/* Hand cash summary strip */
+.req-hc-strip{
+  display:flex;justify-content:space-between;align-items:center;
+  background:linear-gradient(135deg,rgba(10,45,26,.7),rgba(18,61,34,.7));
+  border:0.5px solid rgba(34,197,94,.3);border-radius:10px;padding:12px 14px;
+}
+.req-hc-left{}
+.req-hc-lbl{font-size:9px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:rgba(34,197,94,.6);margin-bottom:3px}
+.req-hc-val{font-size:22px;font-weight:700;color:var(--green2);font-family:'DM Mono',monospace;line-height:1}
+.req-hc-sub{font-size:10px;color:var(--text3);margin-top:2px;font-family:'DM Mono',monospace}
+.req-hc-right{text-align:right}
+.req-proc-lbl{font-size:9px;color:var(--text3);margin-bottom:2px}
+.req-proc-val{font-size:13px;font-weight:600;color:#f87171;font-family:'DM Mono',monospace}
+.req-yield-pill{
+  margin-top:4px;font-size:10px;font-weight:700;
+  padding:2px 8px;border-radius:20px;
+  background:rgba(34,197,94,.15);color:var(--green2);
+}
+
+/* ─── COMPARISON CARDS ─────────────────────────────────── */
+.compare-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cmp-card{border-radius:var(--radius);padding:14px;border:1px solid}
+.cmp-18{background:rgba(10,45,26,.6);border-color:#1a6b3c}
+.cmp-24{background:rgba(90,15,15,.4);border-color:var(--red)}
+.cmp-rate-badge{
+  display:inline-block;font-size:10px;font-weight:700;
+  padding:3px 10px;border-radius:20px;margin-bottom:10px;
+}
+.badge-18{background:rgba(34,197,94,.2);color:var(--green2)}
+.badge-24{background:rgba(220,50,50,.25);color:#f88}
+.cmp-pct{font-size:11px;font-weight:600;float:right}
+.cmp-val{font-size:22px;font-weight:700;color:var(--text);margin:4px 0}
+.cmp-sub{font-size:10px;color:var(--text3);margin-bottom:10px}
+.cmp-row{display:flex;justify-content:space-between;padding:4px 0;font-size:12px}
+.cmp-row-lbl{color:var(--text3)}
+.cmp-row-val-18{color:var(--green2);font-weight:600}
+.cmp-row-val-24{color:#f88;font-weight:600}
+
+/* EXTRA BAR */
+.extra-bar{
+  background:var(--bg2);border:0.5px solid var(--border);
+  border-radius:var(--radius2);padding:12px 16px;margin-top:10px;
+  display:flex;justify-content:space-between;align-items:center;
+}
+.extra-bar-lbl{font-size:13px;color:var(--text2)}
+.extra-bar-val{font-size:14px;font-weight:700;color:var(--gold2)}
+
+/* ORNAMENTS */
+.ornament-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.toggle-pill{
+  display:flex;align-items:center;gap:6px;
+  background:var(--bg4);border:0.5px solid var(--border2);
+  border-radius:20px;padding:4px 10px;cursor:pointer;font-size:11px;font-weight:600;
+  color:var(--text3);transition:all .2s;
+}
+.toggle-pill.on{background:rgba(212,160,23,.15);color:var(--gold);border-color:var(--gold)}
+.ornament-add{display:flex;gap:8px;align-items:center}
+.orn-name{
+  flex:1;height:36px;background:var(--bg3);border:0.5px solid var(--border2);
+  border-radius:9px;color:var(--text);font-size:13px;padding:0 10px;outline:none;
+  font-family:'DM Sans',sans-serif;
+}
+.orn-name::placeholder{color:var(--text3)}
+.orn-weight{
+  width:80px;height:36px;background:var(--bg3);border:1px solid var(--gold);
+  border-radius:9px;color:var(--text);font-size:13px;padding:0 8px;
+  text-align:right;outline:none;font-family:'DM Mono',monospace;
+}
+.orn-unit{font-size:12px;color:var(--text3)}
+.orn-add-btn{
+  width:36px;height:36px;border-radius:9px;
+  background:var(--gold);color:#1a1a00;font-size:20px;font-weight:700;
+  display:flex;align-items:center;justify-content:center;cursor:pointer;border:none;
+}
+.orn-list{margin-top:12px}
+.orn-item{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:8px 0;border-bottom:0.5px solid var(--border);font-size:13px;
+}
+.orn-item:last-child{border-bottom:none}
+.orn-item-name{color:var(--text2)}
+.orn-item-val{font-weight:600;color:var(--text);font-family:'DM Mono',monospace}
+.orn-del{color:var(--text3);font-size:16px;cursor:pointer;padding:4px}
+.orn-total{
+  display:flex;justify-content:space-between;padding:10px 0 0;
+  font-size:14px;font-weight:700;border-top:1px solid var(--border2);margin-top:8px;
+}
+.orn-total-val{color:var(--gold2);font-family:'DM Mono',monospace}
+
+/* CLOSING PAGE */
+.closing-hero{
+  background:rgba(10,40,20,.7);border:0.5px solid #1a6b3c;
+  border-radius:var(--radius);padding:20px;margin-bottom:12px;
+}
+.closing-big-label{font-size:11px;color:var(--text3);letter-spacing:1px;text-transform:uppercase;margin-bottom:4px}
+.closing-big-val{font-size:36px;font-weight:700;color:var(--green2);font-family:'DM Mono',monospace}
+.closing-big-sub{font-size:12px;color:var(--text3);margin-top:2px;font-family:'DM Mono',monospace}
+.closing-bar{display:flex;height:8px;border-radius:4px;overflow:hidden;margin-top:14px;gap:2px}
+.closing-bar-principal{background:var(--green2)}
+.closing-bar-interest{background:var(--gold2)}
+.closing-legend{display:flex;gap:16px;margin-top:8px}
+.closing-legend-item{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--text2)}
+.closing-legend-dot{width:8px;height:8px;border-radius:50%}
+
+.calc-steps{margin-top:4px}
+.calc-step{
+  display:flex;align-items:flex-start;gap:12px;padding:12px 0;
+  border-bottom:0.5px solid var(--border);
+}
+.calc-step:last-child{border-bottom:none}
+.step-num{
+  width:28px;height:28px;border-radius:8px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:12px;font-weight:700;flex-shrink:0;
+}
+.step-1{background:rgba(59,130,246,.2);color:#60a5fa}
+.step-2{background:rgba(168,85,247,.2);color:#c084fc}
+.step-3{background:rgba(212,160,23,.2);color:var(--gold2)}
+.step-info{flex:1}
+.step-formula{font-size:10px;color:var(--text3);margin-bottom:2px}
+.step-name{font-size:13px;font-weight:600;color:var(--text)}
+.step-val{font-size:15px;font-weight:700;color:var(--text);margin-left:auto;text-align:right;font-family:'DM Mono',monospace}
+.step-val-sub{font-size:10px;color:var(--text3);font-family:'DM Mono',monospace}
+
+.summary-row{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:12px 0;border-bottom:0.5px solid var(--border);
+}
+.summary-row:last-child{border-bottom:none}
+.summary-icon{font-size:20px;margin-right:10px}
+.summary-lbl{font-size:13px;color:var(--text2)}
+.summary-val{font-size:14px;font-weight:600;color:var(--text);font-family:'DM Mono',monospace}
+.summary-val.green{color:var(--green2)}
+.summary-val.gold{color:var(--gold2)}
+.summary-total{
+  display:flex;justify-content:space-between;padding-top:14px;
+  font-size:15px;font-weight:700;color:var(--text);
+}
+.summary-total-val{color:var(--green2);font-size:18px;font-family:'DM Mono',monospace}
+
+.daily-mini{
+  display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px;
+}
+.mini-pill{
+  background:var(--bg3);border:0.5px solid var(--border);
+  border-radius:var(--radius2);padding:10px;text-align:center;
+}
+.mini-pill-lbl{font-size:10px;color:var(--text3);margin-bottom:4px}
+.mini-pill-val{font-size:15px;font-weight:700;color:var(--gold2);font-family:'DM Mono',monospace}
+.mini-pill-unit{font-size:10px;color:var(--text3)}
+
+/* QUICK REF */
+.qref-row{
+  display:flex;align-items:center;gap:12px;padding:10px 0;
+  border-bottom:0.5px solid var(--border);
+}
+.qref-row:last-child{border-bottom:none}
+.qref-days{font-size:13px;color:var(--text2);width:70px;flex-shrink:0}
+.qref-bar{flex:1;height:4px;background:var(--bg4);border-radius:2px;overflow:hidden}
+.qref-fill{height:100%;background:#3b82f6;border-radius:2px}
+.qref-int{font-size:12px;font-weight:600;color:var(--text);text-align:right;width:70px;font-family:'DM Mono',monospace}
+.qref-total{font-size:10px;color:var(--text3);font-family:'DM Mono',monospace}
+
+/* RESET / TXT btns */
+.header-actions{display:flex;gap:8px}
+.hdr-btn{
+  height:32px;padding:0 12px;border-radius:8px;font-size:12px;font-weight:600;
+  border:0.5px solid var(--border2);background:var(--bg3);color:var(--text2);
+  cursor:pointer;display:flex;align-items:center;gap:5px;
+}
+.hdr-btn.gold-btn{border-color:var(--gold);color:var(--gold);background:rgba(212,160,23,.08)}
+
+/* GOLD RATE CARD */
+.rate-card{
+  background:var(--bg2);border:0.5px solid var(--border);
+  border-radius:var(--radius);padding:16px;margin-bottom:12px;
+}
+.rate-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px}
+.rate-title{font-size:12px;font-weight:700;letter-spacing:1.5px;color:var(--gold);text-transform:uppercase}
+.rate-source{font-size:10px;color:var(--text3);margin-top:2px}
+.rate-refresh{
+  font-size:11px;font-weight:600;padding:5px 12px;border-radius:8px;
+  background:rgba(212,160,23,.12);color:var(--gold);border:0.5px solid rgba(212,160,23,.3);
+  cursor:pointer;
+}
+.rate-pills{display:flex;gap:8px;margin-bottom:14px}
+.rate-pill{
+  flex:1;border-radius:10px;padding:10px 8px;text-align:center;
+  border:1px solid var(--border2);background:var(--bg3);cursor:pointer;transition:border-color .2s;
+}
+.rate-pill.active{border-color:var(--gold);background:rgba(212,160,23,.08)}
+.rate-pill-label{font-size:10px;color:var(--text3);margin-bottom:4px}
+.rate-pill-val{font-size:16px;font-weight:700;color:var(--gold2)}
+.rate-change{font-size:11px;font-weight:600;color:var(--green2);text-align:right;margin-top:4px}
+
+/* HAND CASH HERO */
+.hc-hero{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:18px;background:linear-gradient(135deg,#5a0f0f,#7a1515);
+  border:0.5px solid var(--red);border-radius:var(--radius);margin-bottom:12px;
+}
+.hc-label{font-size:11px;color:rgba(255,255,255,.5);margin-bottom:4px}
+.hc-val{font-size:28px;font-weight:700;color:#fff;font-family:'DM Mono',monospace}
+.hc-sub{font-size:11px;color:rgba(255,255,255,.4);margin-top:2px;font-family:'DM Mono',monospace}
+
+/* GOLD RENEW */
+.renew-diff{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:14px;background:rgba(212,160,23,.08);
+  border:1px solid rgba(212,160,23,.3);border-radius:var(--radius);margin-top:12px;
+}
+.renew-diff-lbl{font-size:13px;color:var(--text2)}
+.renew-diff-val{font-size:20px;font-weight:700;color:var(--gold2);font-family:'DM Mono',monospace}
+
+/* COMPARE PAGE */
+.cmp-rate-selector{display:flex;gap:8px;margin-bottom:14px}
+.rate-chip{
+  flex:1;height:36px;border-radius:9px;font-size:13px;font-weight:600;
+  border:0.5px solid var(--border2);background:var(--bg3);color:var(--text3);
+  display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .2s;
+}
+.rate-chip.active{background:rgba(212,160,23,.15);color:var(--gold);border-color:var(--gold)}
+
+/* ANIMATE */
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.page.active .card,.page.active .rate-card,.page.active .hc-hero,.page.active .loan-eligibility-card{animation:fadeUp .3s ease both}
+.page.active .card:nth-child(2){animation-delay:.05s}
+.page.active .card:nth-child(3){animation-delay:.1s}
+.page.active .card:nth-child(4){animation-delay:.15s}
+
+/* CUSTOMER DETAILS */
+.cust-card{background:var(--bg2);border:0.5px solid var(--border);border-radius:var(--radius);padding:16px;margin-bottom:12px}
+.cust-section-title{font-size:11px;font-weight:700;letter-spacing:1.8px;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:6px;margin-bottom:14px}
+.cust-field{margin-bottom:12px}
+.cust-label{font-size:10px;font-weight:600;letter-spacing:1.2px;text-transform:uppercase;color:var(--text3);margin-bottom:6px}
+.cust-input{width:100%;height:42px;background:var(--bg3);border:0.5px solid var(--border2);border-radius:10px;color:var(--text);font-size:14px;padding:0 12px;outline:none;font-family:'DM Sans',sans-serif;transition:border-color .15s}
+.cust-input:focus{border-color:var(--gold)}
+.cust-input::placeholder{color:var(--text3)}
+.cust-input-row{display:flex;gap:8px;align-items:center}
+.cust-input-row .cust-input{flex:1}
+.auto-btn{height:42px;padding:0 14px;border-radius:10px;background:rgba(212,160,23,.12);border:1px solid var(--gold);color:var(--gold2);font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;flex-shrink:0;font-family:'DM Sans',sans-serif}
+.auto-btn:active{background:rgba(212,160,23,.22)}
+.cust-date-btn{width:100%;height:42px;background:var(--bg3);border:0.5px solid var(--border2);border-radius:10px;color:var(--text);font-size:14px;padding:0 12px;outline:none;font-family:'DM Sans',sans-serif;text-align:left;cursor:pointer;display:flex;align-items:center;justify-content:space-between}
+.cust-date-btn span{color:var(--text)}
+.cust-date-btn .caret{font-size:10px;color:var(--text3)}
+
+/* COMPOUND INTEREST */
+.ci-on-off{
+  height:32px;padding:0 16px;border-radius:20px;
+  font-size:13px;font-weight:700;cursor:pointer;
+  background:var(--bg4);border:0.5px solid var(--border2);color:var(--text3);
+  display:flex;align-items:center;transition:all .2s;flex-shrink:0;
+}
+.ci-on-off.on{background:rgba(212,160,23,.2);border-color:var(--gold);color:var(--gold2)}
+.ci-freq-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:12px}
+.ci-freq-btn{border-radius:8px;padding:8px 4px;font-size:11px;font-weight:600;text-align:center;cursor:pointer;border:0.5px solid var(--border2);background:var(--bg3);color:var(--text3);transition:all .15s}
+.ci-freq-btn.active{background:rgba(212,160,23,.15);color:var(--gold2);border-color:var(--gold)}
+.ci-freq-sub{font-size:9px;font-weight:400;margin-top:2px;color:inherit;opacity:.7}
+.ci-result-hero{background:linear-gradient(135deg,rgba(10,30,50,.8),rgba(15,40,60,.8));border:0.5px solid rgba(59,130,246,.35);border-radius:var(--radius);padding:16px;margin-top:12px}
+.ci-diff-row{display:flex;justify-content:space-between;align-items:center;margin-top:10px;padding:10px 12px;background:rgba(212,160,23,.08);border:0.5px solid rgba(212,160,23,.3);border-radius:9px}
+.ci-diff-lbl{font-size:12px;color:var(--text2)}
+.ci-diff-val{font-size:15px;font-weight:700;color:var(--gold2);font-family:'DM Mono',monospace}
+.ci-step-table{margin-top:14px}
+.ci-step-header{display:grid;grid-template-columns:40px 1fr 1fr 1fr;gap:4px;padding:6px 0;border-bottom:0.5px solid var(--border2);font-size:9px;font-weight:700;letter-spacing:.8px;color:var(--text3);text-transform:uppercase}
+.ci-step-row{display:grid;grid-template-columns:40px 1fr 1fr 1fr;gap:4px;padding:7px 0;border-bottom:0.5px solid var(--border);font-size:11px;align-items:center}
+.ci-step-row:last-child{border-bottom:none}
+.ci-period-badge{width:26px;height:26px;border-radius:6px;background:rgba(59,130,246,.15);color:#60a5fa;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.ci-val-green{color:var(--green2);font-family:'DM Mono',monospace;font-weight:600}
+.ci-val-gold{color:var(--gold2);font-family:'DM Mono',monospace;font-weight:600}
+.ci-val-blue{color:#60a5fa;font-family:'DM Mono',monospace;font-weight:600}
+.eff-rate-pill{display:inline-flex;align-items:center;gap:5px;background:rgba(59,130,246,.12);border:0.5px solid rgba(59,130,246,.3);border-radius:20px;padding:3px 10px;font-size:10px;font-weight:600;color:#60a5fa;margin-bottom:10px}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:2px}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header" id="main-header">
+  <div class="header-brand">
+    <div class="logo">
+      <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="20" cy="20" r="20" fill="#8B1A1A"/>
+        <text x="20" y="26" text-anchor="middle" font-size="16" font-weight="700" fill="#D4A017" font-family="serif">FC</text>
+      </svg>
+    </div>
+    <div>
+      <div class="brand-name">Fortune Capital</div>
+      <div class="brand-sub" id="header-sub">Easy Gold Loan</div>
+    </div>
+  </div>
+  <div class="header-actions" id="header-actions">
+    <div class="bell-btn">🔔</div>
+  </div>
+</div>
+
+<!-- PAGE: CALCULATE -->
+<div class="page active" id="page-calculate">
+
+  <!-- GOLD RATE -->
+  <div class="rate-card">
+    <div class="rate-header">
+      <div>
+        <div class="rate-title">🏅 Kerala Gold Rate</div>
+        <div class="rate-source" id="rate-time">Loading rates...</div>
+      </div>
+      <button class="rate-refresh" onclick="refreshRate()">Refresh</button>
+    </div>
+    <div class="rate-pills">
+      <div class="rate-pill active" onclick="selectKarat(22,this)">
+        <div class="rate-pill-label">22K/g</div>
+        <div class="rate-pill-val" id="rate-22k">—</div>
+      </div>
+      <div class="rate-pill" onclick="selectKarat(18,this)">
+        <div class="rate-pill-label">18K/g</div>
+        <div class="rate-pill-val" id="rate-18k">—</div>
+      </div>
+      <div class="rate-pill" onclick="selectKarat('pavan',this)">
+        <div class="rate-pill-label">Pavan (8g)</div>
+        <div class="rate-pill-val" id="rate-pavan">—</div>
+      </div>
+    </div>
+    <div id="silver-strip" style="display:none;background:rgba(255,255,255,0.04);border:0.5px solid var(--border2);border-radius:8px;padding:7px 12px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center">
+      <span style="font-size:11px;color:var(--text3)">🥈 Silver (1g)</span>
+      <span id="rate-silver" style="font-size:13px;font-weight:700;color:#aaa;font-family:'DM Mono',monospace">—</span>
+    </div>
+    <div style="margin-bottom:8px">
+      <div style="font-size:10px;color:var(--text3);margin-bottom:4px;display:flex;justify-content:space-between;align-items:center">
+        <span>📊 22K Rate History (Today)</span>
+        <span id="graph-range-label" style="color:var(--gold2);font-family:'DM Mono',monospace;font-size:10px"></span>
+      </div>
+      <canvas id="rate-sparkline" height="48" style="width:100%;height:48px;border-radius:6px;background:var(--bg3);"></canvas>
+    </div>
+    <div class="rate-change" id="rate-change">▲ Fetching...</div>
+  </div>
+
+  <!-- HAND CASH HERO -->
+  <div class="hc-hero">
+    <div>
+      <div class="hc-label">Hand Cash Disbursed</div>
+      <div class="hc-val" id="hero-hand-cash">₹0</div>
+      <div class="hc-sub" id="hero-hand-cash-sub">₹0 total</div>
+    </div>
+    <div class="circle-wrap">
+      <svg width="72" height="72" viewBox="0 0 72 72">
+        <circle cx="36" cy="36" r="30" stroke="#3a1010" stroke-width="5" fill="none"/>
+        <circle cx="36" cy="36" r="30" stroke="#D4A017" stroke-width="5" fill="none"
+          stroke-dasharray="188.5" id="yield-circle" stroke-dashoffset="20" stroke-linecap="round"/>
+      </svg>
+      <div class="circle-label">
+        <div class="circle-pct" id="yield-pct">99%</div>
+        <div class="circle-txt">YIELD</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LOAN INPUTS -->
+  <div class="card">
+    <div class="section-title">⚙ Loan Inputs</div>
+    <div class="input-row">
+      <div><div class="input-label">Gold Weight</div></div>
+      <div class="input-ctrl">
+        <div class="ctrl-btn" id="btn-weight-minus" onclick="adj('weight',-0.1)">−</div>
+        <input class="ctrl-input" id="inp-weight" type="number" value="100" step="0.1" oninput="calc()">
+        <span class="ctrl-unit">g</span>
+        <div class="ctrl-btn" id="btn-weight-plus" onclick="adj('weight',0.1)">+</div>
+      </div>
+    </div>
+    <div class="input-row">
+      <div><div class="input-label">Gold Rate</div><div class="input-sub">per gram</div></div>
+      <div class="input-ctrl">
+        <div class="ctrl-btn" onclick="adj('rate',-100)">−</div>
+        <input class="ctrl-input" id="inp-rate" type="number" value="12000" step="100" oninput="calc()">
+        <span class="ctrl-unit">₹</span>
+        <div class="ctrl-btn" onclick="adj('rate',100)">+</div>
+      </div>
+    </div>
+    <div class="input-row">
+      <div><div class="input-label">Interest Rate</div></div>
+      <div class="input-ctrl">
+        <div class="ctrl-btn" onclick="adj('interest',-1)">−</div>
+        <input class="ctrl-input" id="inp-interest" type="number" value="18" step="1" oninput="calc()">
+        <span class="ctrl-unit">%</span>
+        <div class="ctrl-btn" onclick="adj('interest',1)">+</div>
+      </div>
+    </div>
+    <div class="input-row">
+      <div><div class="input-label">Processing</div></div>
+      <div class="input-ctrl">
+        <div class="ctrl-btn" onclick="adj('proc',-0.125)">−</div>
+        <input class="ctrl-input" id="inp-proc" type="number" value="0.750" step="0.125" oninput="calc()">
+        <span class="ctrl-unit">%</span>
+        <div class="ctrl-btn" onclick="adj('proc',0.125)">+</div>
+      </div>
+    </div>
+    <div class="input-row" style="border-bottom:none">
+      <div><div class="input-label">LTV Ratio</div><div class="input-sub">Max loan % of gold value</div></div>
+      <div class="input-ctrl">
+        <div class="ctrl-btn" onclick="adj('ltv',-5)">−</div>
+        <input class="ctrl-input" id="inp-ltv" type="number" value="75" step="5" min="1" max="100" oninput="calc()">
+        <span class="ctrl-unit">%</span>
+        <div class="ctrl-btn" onclick="adj('ltv',5)">+</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── MAX LOAN & REQUIRED AMOUNT ───────────────────────── -->
+  <div class="loan-eligibility-card">
+    <div class="section-title">🏅 Loan Eligibility & Required Amount</div>
+
+    <!-- Max Loan Banner -->
+    <div class="ltv-band">
+      <div class="ltv-band-left">
+        <div class="ltv-band-lbl">Max Eligible Loan (LTV)</div>
+        <div class="ltv-band-val" id="la-max-loan">₹0</div>
+        <div class="ltv-band-sub" id="la-max-loan-sub">₹0 × 75%</div>
+      </div>
+      <div class="ltv-band-badge" id="la-ltv-badge">75% LTV</div>
+    </div>
+
+    <!-- Required Amount Input -->
+    <div class="req-section">
+      <div class="req-header">
+        <div class="req-title">Customer Required Amount</div>
+        <div class="req-max-label">Max: <span id="req-max-inline">₹0</span></div>
+      </div>
+
+      <div class="req-input-row">
+        <div class="req-ctrl-btn" onclick="adjRequired(-5000)">−</div>
+        <input class="req-input" id="inp-required" type="number" value="0" placeholder="Enter amount" oninput="onReqInput()">
+        <div class="req-ctrl-btn" onclick="adjRequired(5000)">+</div>
+      </div>
+
+      <!-- Quick-set percentage buttons -->
+      <div class="req-quick-btns">
+        <div class="req-quick-btn" onclick="setReqPct(50)">50%</div>
+        <div class="req-quick-btn" onclick="setReqPct(60)">60%</div>
+        <div class="req-quick-btn" onclick="setReqPct(75)">75%</div>
+        <div class="req-quick-btn sel" id="qbtn-max" onclick="setReqPct(100)">Max</div>
+      </div>
+
+      <!-- Progress bar -->
+      <div class="req-progress-wrap">
+        <div class="req-progress-labels">
+          <span class="req-progress-pct" id="req-bar-pct">100% of max</span>
+          <span class="req-progress-info" id="req-bar-diff">Full eligibility</span>
+        </div>
+        <div class="req-bar-track">
+          <div class="req-bar-fill req-bar-full" id="req-bar-fill" style="width:100%"></div>
+        </div>
+        <div class="req-bar-ends">
+          <span>₹0</span>
+          <span id="req-bar-end-label">₹0 max</span>
+        </div>
+      </div>
+
+      <!-- Hand Cash strip -->
+      <div class="req-hc-strip">
+        <div class="req-hc-left">
+          <div class="req-hc-lbl">Hand Cash (after processing)</div>
+          <div class="req-hc-val" id="req-hc-val">₹0</div>
+          <div class="req-hc-sub" id="req-hc-sub">₹0 exact</div>
+        </div>
+        <div class="req-hc-right">
+          <div class="req-proc-lbl">Processing deducted</div>
+          <div class="req-proc-val" id="req-proc-deduct">−₹0</div>
+          <div class="req-yield-pill" id="req-yield-pill">99% yield</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DISBURSEMENT BREAKDOWN -->
+  <div class="card">
+    <div class="section-title">📊 Disbursement Breakdown</div>
+    <div class="result-bar-row">
+      <div class="result-bar-label">
+        <span class="result-bar-name">Gold Value</span>
+        <span><span id="val-gold-value" class="result-bar-val">₹0</span> <span class="result-badge badge-gold">100%</span></span>
+      </div>
+      <div class="bar-track"><div class="bar-fill bar-gold" style="width:100%" id="bar-gold"></div></div>
+    </div>
+    <div class="result-bar-row">
+      <div class="result-bar-label">
+        <span class="result-bar-name">Max Loan (LTV)</span>
+        <span><span id="val-max-loan" class="result-bar-val">₹0</span> <span class="result-badge badge-blue" id="badge-ltv">75%</span></span>
+      </div>
+      <div class="bar-track"><div class="bar-fill bar-blue" style="width:75%" id="bar-ltv"></div></div>
+    </div>
+    <div class="result-bar-row">
+      <div class="result-bar-label">
+        <span class="result-bar-name">Required Loan</span>
+        <span><span id="val-req-loan" class="result-bar-val">₹0</span> <span class="result-badge badge-green" id="badge-req">75%</span></span>
+      </div>
+      <div class="bar-track"><div class="bar-fill bar-green" style="width:75%" id="bar-req"></div></div>
+    </div>
+    <div class="result-bar-row">
+      <div class="result-bar-label">
+        <span class="result-bar-name">Processing</span>
+        <span><span id="val-proc" class="result-bar-val">₹0</span> <span class="result-badge badge-red" id="badge-proc">1%</span></span>
+      </div>
+      <div class="bar-track"><div class="bar-fill bar-red" style="width:1%" id="bar-proc"></div></div>
+    </div>
+    <div class="result-bar-row" style="margin-bottom:0">
+      <div class="result-bar-label">
+        <span class="result-bar-name">Hand Cash</span>
+        <span><span id="val-hand-cash" class="result-bar-val">₹0</span> <span class="result-badge badge-green" id="badge-hc">99%</span></span>
+      </div>
+      <div class="bar-track"><div class="bar-fill bar-green" style="width:99%" id="bar-hc"></div></div>
+    </div>
+  </div>
+
+  <!-- METRICS -->
+  <div class="metrics">
+    <div class="metric">
+      <div class="metric-lbl">💛 Total Gold Value</div>
+      <div class="metric-val" id="m-gold">₹0</div>
+      <div class="metric-sub" id="m-gold-sub">₹0.0000</div>
+    </div>
+    <div class="metric">
+      <div class="metric-lbl">🏅 Max Loan</div>
+      <div class="metric-val" id="m-maxloan">₹0</div>
+      <div class="metric-sub" id="m-maxloan-sub">₹0.0000</div>
+    </div>
+    <div class="metric">
+      <div class="metric-lbl">🧾 Processing Fee</div>
+      <div class="metric-val" id="m-proc">₹0</div>
+      <div class="metric-sub" id="m-proc-sub">₹0.0000</div>
+    </div>
+    <div class="metric">
+      <div class="metric-lbl">📅 Monthly Interest</div>
+      <div class="metric-val" id="m-monthly">₹0</div>
+      <div class="metric-sub" id="m-monthly-sub">on req. amt</div>
+    </div>
+    <div class="metric">
+      <div class="metric-lbl">📈 Yearly Interest</div>
+      <div class="metric-val" id="m-yearly">₹0</div>
+      <div class="metric-sub" id="m-yearly-sub">₹0.0000</div>
+    </div>
+    <div class="metric">
+      <div class="metric-lbl">📆 Daily Interest</div>
+      <div class="metric-val" id="m-daily">₹0</div>
+      <div class="metric-sub" id="m-daily-sub">₹0/day</div>
+    </div>
+  </div>
+
+  <!-- ORNAMENTS -->
+  <div class="card" style="margin-top:12px">
+    <div class="ornament-header">
+      <div class="section-title" style="margin-bottom:0">💍 Ornaments Calculator</div>
+      <div class="toggle-pill" id="orn-toggle" onclick="toggleOrn()">OFF</div>
+    </div>
+    <div id="orn-body" style="display:none;margin-top:12px">
+      <div style="font-size:12px;color:var(--text3);margin-bottom:10px">Add multiple items to calculate total weight</div>
+      <div class="ornament-add">
+        <input class="orn-name" id="orn-name" placeholder="Name (optional)" type="text">
+        <input class="orn-weight" id="orn-wt" type="number" value="0.0000" step="0.0001" min="0">
+        <span class="orn-unit">g</span>
+        <button class="orn-add-btn" onclick="addOrnament()">+</button>
+      </div>
+      <div class="orn-list" id="orn-list"></div>
+      <div class="orn-total" id="orn-total" style="display:none">
+        <span>Total Weight</span>
+        <span class="orn-total-val" id="orn-total-val">0.0000 g</span>
+      </div>
+      <button class="rate-refresh" onclick="applyOrnTotal()" id="orn-apply-btn" style="display:none;margin-top:10px;width:100%">Apply to Gold Weight</button>
+    </div>
+  </div>
+
+  <!-- 18 vs 24 COMPARISON -->
+  <div class="card" style="margin-top:12px">
+    <div class="section-title">📊 18% vs 24% Interest <span style="font-weight:400;font-size:9px;color:var(--text3)">(on required amount)</span></div>
+    <div class="compare-grid">
+      <div class="cmp-card cmp-18">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <span class="cmp-rate-badge badge-18">18% / YR</span>
+          <span class="cmp-pct" style="color:var(--green2)" id="cmp18-pct">99%</span>
+        </div>
+        <div class="cmp-val" id="cmp18-hc">₹0</div>
+        <div class="cmp-sub">hand cash</div>
+        <div class="cmp-row"><span class="cmp-row-lbl">Monthly</span><span class="cmp-row-val-18" id="cmp18-mo">₹0</span></div>
+        <div class="cmp-row"><span class="cmp-row-lbl">Daily</span><span class="cmp-row-val-18" id="cmp18-day">₹0</span></div>
+        <div class="cmp-row"><span class="cmp-row-lbl">Yearly</span><span class="cmp-row-val-18" id="cmp18-yr">₹0</span></div>
+      </div>
+      <div class="cmp-card cmp-24">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <span class="cmp-rate-badge badge-24">24% / YR</span>
+          <span class="cmp-pct" style="color:#f88" id="cmp24-pct">99%</span>
+        </div>
+        <div class="cmp-val" id="cmp24-hc">₹0</div>
+        <div class="cmp-sub">hand cash</div>
+        <div class="cmp-row"><span class="cmp-row-lbl">Monthly</span><span class="cmp-row-val-24" id="cmp24-mo">₹0</span></div>
+        <div class="cmp-row"><span class="cmp-row-lbl">Daily</span><span class="cmp-row-val-24" id="cmp24-day">₹0</span></div>
+        <div class="cmp-row"><span class="cmp-row-lbl">Yearly</span><span class="cmp-row-val-24" id="cmp24-yr">₹0</span></div>
+      </div>
+    </div>
+    <div class="extra-bar">
+      <span class="extra-bar-lbl">Extra monthly interest at 24%</span>
+      <span class="extra-bar-val" id="extra-monthly">+₹0</span>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE: COMPARE (multi-rate) -->
+<div class="page" id="page-compare">
+  <div class="card">
+    <div class="section-title">⚖ Multi-Rate Comparison</div>
+    <div class="cmp-rate-selector" id="compare-rate-chips"></div>
+    <div id="compare-table"></div>
+  </div>
+  <div class="card">
+    <div class="section-title">🔄 Gold Renew Calculator</div>
+    <div style="font-size:11px;color:var(--text3);margin-bottom:12px">Renew an existing gold loan with new gold</div>
+    <div class="input-row">
+      <div><div class="input-label">Existing Loan</div><div class="input-sub">Principal amount</div></div>
+      <div class="input-ctrl">
+        <input class="ctrl-input" id="renew-loan" type="number" value="190300" style="width:110px" oninput="calcRenew()">
+        <span class="ctrl-unit">₹</span>
+      </div>
+    </div>
+    <div class="input-row">
+      <div><div class="input-label">Annual Rate</div></div>
+      <div class="input-ctrl">
+        <div class="ctrl-btn" onclick="adjRenew('rate',-1)">−</div>
+        <input class="ctrl-input" id="renew-rate" type="number" value="24" oninput="calcRenew()">
+        <span class="ctrl-unit">%</span>
+        <div class="ctrl-btn" onclick="adjRenew('rate',1)">+</div>
+      </div>
+    </div>
+    <div class="input-row">
+      <div><div class="input-label">Days Outstanding</div></div>
+      <div class="input-ctrl">
+        <div class="ctrl-btn" onclick="adjRenew('days',-1)">−</div>
+        <input class="ctrl-input" id="renew-days" type="number" value="31" oninput="calcRenew()">
+        <span class="ctrl-unit">days</span>
+        <div class="ctrl-btn" onclick="adjRenew('days',1)">+</div>
+      </div>
+    </div>
+    <div style="border-top:0.5px solid var(--border);padding-top:12px;margin-top:4px">
+      <div style="font-size:11px;color:var(--gold);letter-spacing:1px;margin-bottom:10px">NEW GOLD DETAILS</div>
+      <div class="input-row">
+        <div><div class="input-label">Net Weight</div></div>
+        <div class="input-ctrl">
+          <input class="ctrl-input" id="renew-wt" type="number" value="17.32" step="0.01" style="width:90px" oninput="calcRenew()">
+          <span class="ctrl-unit">g</span>
+        </div>
+      </div>
+      <div class="input-row">
+        <div><div class="input-label">Gold Rate</div></div>
+        <div class="input-ctrl">
+          <input class="ctrl-input" id="renew-grate" type="number" value="12000" style="width:90px" oninput="calcRenew()">
+          <span class="ctrl-unit">₹</span>
+        </div>
+      </div>
+      <div class="input-row">
+        <div><div class="input-label">Proc Charge</div></div>
+        <div class="input-ctrl">
+          <input class="ctrl-input" id="renew-proc" type="number" value="0.6" step="0.1" style="width:90px" oninput="calcRenew()">
+          <span class="ctrl-unit">%</span>
+        </div>
+      </div>
+    </div>
+    <div id="renew-result"></div>
+  </div>
+</div>
+
+<!-- PAGE: INSIGHTS -->
+<div class="page" id="page-insights">
+  <div class="card">
+    <div class="section-title">📈 Loan Portfolio Insights</div>
+    <div class="metrics">
+      <div class="metric">
+        <div class="metric-lbl">Current Rate</div>
+        <div class="metric-val" id="ins-rate">18%</div>
+        <div class="metric-sub">per annum</div>
+      </div>
+      <div class="metric">
+        <div class="metric-lbl">Processing %</div>
+        <div class="metric-val" id="ins-proc">0.75%</div>
+        <div class="metric-sub">of loan amount</div>
+      </div>
+      <div class="metric">
+        <div class="metric-lbl">Daily Earn</div>
+        <div class="metric-val" id="ins-daily">₹0</div>
+        <div class="metric-sub">per day</div>
+      </div>
+      <div class="metric">
+        <div class="metric-lbl">Yield</div>
+        <div class="metric-val" id="ins-yield">99%</div>
+        <div class="metric-sub">hand cash ratio</div>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="section-title">📅 Interest Accrual Table</div>
+    <div style="font-size:11px;color:var(--text3);margin-bottom:12px">Based on required loan amount & rate</div>
+    <div id="accrual-table"></div>
+  </div>
+</div>
+
+<!-- PAGE: CLOSING -->
+<div class="page" id="page-closing">
+  <div class="cust-card">
+    <div class="cust-section-title">👤 Customer Details</div>
+    <div class="cust-field">
+      <div class="cust-label">Customer Name</div>
+      <input class="cust-input" id="cl-cust-name" type="text" placeholder="e.g. Ravi Kumar" oninput="calcClosing()">
+    </div>
+    <div class="cust-field">
+      <div class="cust-label">Loan ID / GLO Number</div>
+      <div class="cust-input-row">
+        <input class="cust-input" id="cl-glo" type="text" placeholder="e.g. GLO-431" oninput="calcClosing()">
+        <button class="auto-btn" onclick="autoGLO()">Auto ✦</button>
+      </div>
+    </div>
+    <div class="cust-field">
+      <div class="cust-label">Phone (Optional)</div>
+      <input class="cust-input" id="cl-phone" type="tel" placeholder="e.g. 9876543210" maxlength="10">
+    </div>
+    <div class="cust-field" style="margin-bottom:0">
+      <div class="cust-label">Loan Date</div>
+      <button class="cust-date-btn" onclick="openDatePicker()">
+        <span id="cl-date-display">Select Date</span>
+        <span class="caret">▼</span>
+      </button>
+      <input type="date" id="cl-date-hidden" style="display:none" onchange="onDateChange()">
+    </div>
+  </div>
+  <div id="closing-hero-wrap"></div>
+  <div class="card">
+    <div class="section-title">🧾 Inputs</div>
+    <div class="input-row">
+      <div><div class="input-label">Loan Amount</div><div class="input-sub">Principal loan amount</div></div>
+      <div class="input-ctrl">
+        <input class="ctrl-input" id="cl-amount" type="number" value="445000" style="width:110px" oninput="calcClosing()">
+        <span class="ctrl-unit">₹</span>
+      </div>
+    </div>
+    <div class="input-row">
+      <div><div class="input-label">Annual Interest Rate</div></div>
+      <div class="input-ctrl">
+        <div class="ctrl-btn" onclick="adjCl('rate',-1)">−</div>
+        <input class="ctrl-input" id="cl-rate" type="number" value="24" oninput="calcClosing()">
+        <span class="ctrl-unit">%</span>
+        <div class="ctrl-btn" onclick="adjCl('rate',1)">+</div>
+      </div>
+    </div>
+    <div class="input-row">
+      <div><div class="input-label">Days Outstanding</div></div>
+      <div class="input-ctrl">
+        <div class="ctrl-btn" onclick="adjCl('days',-1)">−</div>
+        <input class="ctrl-input" id="cl-days" type="number" value="166" oninput="calcClosing()">
+        <span class="ctrl-unit">days</span>
+        <div class="ctrl-btn" onclick="adjCl('days',1)">+</div>
+      </div>
+    </div>
+  </div>
+  <div class="card" id="ci-card">
+    <div class="input-row" style="border-bottom:none;padding-bottom:0">
+      <div style="display:flex;align-items:center;gap:10px">
+        <span style="font-size:18px">🔁</span>
+        <div>
+          <div class="input-label">Compound Interest</div>
+          <div class="input-sub">Compare simple vs compound closing</div>
+        </div>
+      </div>
+      <div class="ci-on-off" id="ci-on-off" onclick="toggleCI()">OFF</div>
+    </div>
+    <div class="ci-body" id="ci-body" style="display:none">
+      <div class="input-row" style="margin-top:12px;border-bottom:none;padding-bottom:0">
+        <div>
+          <div class="input-label">Compounding Freq</div>
+          <div class="input-sub">periods per year</div>
+        </div>
+        <div class="input-ctrl">
+          <div class="ctrl-btn" onclick="adjCI(-1)">−</div>
+          <input class="ctrl-input" id="ci-freq-input" type="number" value="365" min="1" max="365" oninput="onCIFreqInput()">
+          <div class="ctrl-btn" onclick="adjCI(1)">+</div>
+        </div>
+      </div>
+      <div id="ci-result" style="margin-top:14px"></div>
+    </div>
+  </div>
+  <div class="card" id="ci-table-card" style="display:none">
+    <div class="section-title">📊 Compound Table</div>
+    <div style="font-size:11px;color:var(--text3);margin-bottom:4px">Step-by-step period breakdown</div>
+    <div class="ci-step-table" id="ci-step-table"></div>
+  </div>
+  <div class="card">
+    <div class="section-title">🔢 Calculations</div>
+    <div class="calc-steps" id="calc-steps"></div>
+  </div>
+  <div class="card">
+    <div class="section-title">💰 Closing Summary</div>
+    <div id="closing-summary"></div>
+    <div class="daily-mini">
+      <div class="mini-pill">
+        <div class="mini-pill-lbl">Daily Interest</div>
+        <div class="mini-pill-val" id="cl-daily-val">₹0</div>
+        <div class="mini-pill-unit">/day</div>
+      </div>
+      <div class="mini-pill">
+        <div class="mini-pill-lbl">Interest / Month</div>
+        <div class="mini-pill-val" id="cl-monthly-val">₹0</div>
+        <div class="mini-pill-unit">/mo</div>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="section-title">📋 Quick Reference</div>
+    <div style="font-size:11px;color:var(--text3);margin-bottom:12px" id="qref-sub">Closing interest at 24% on ₹4,45,000</div>
+    <div id="qref-rows"></div>
+  </div>
+</div>
+
+<!-- TABS -->
+<div class="tabs">
+  <div class="tab active" onclick="switchTab('calculate',this)">
+    <div class="tab-icon">🧮</div>
+    <span>Calculate</span>
+  </div>
+  <div class="tab" onclick="switchTab('compare',this)">
+    <div class="tab-icon">⚖</div>
+    <span>Compare</span>
+  </div>
+  <div class="tab" onclick="switchTab('insights',this)">
+    <div class="tab-icon">📈</div>
+    <span>Insights</span>
+  </div>
+  <div class="tab" onclick="switchTab('closing',this)">
+    <div class="tab-icon">🔒</div>
+    <span>Closing</span>
+  </div>
+</div>
+
+<script>
+// ─── HELPERS ────────────────────────────────────────────
+function fmt(n){
+  if(n>=10000000) return '₹'+(n/10000000).toFixed(2)+'Cr';
+  if(n>=100000)   return '₹'+(n/100000).toFixed(2)+'L';
+  if(n>=1000)     return '₹'+(n/1000).toFixed(1)+'K';
+  return '₹'+n.toFixed(2);
+}
+function fmtFull(n){return '₹'+n.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g,',')}
+function fmtMono(n){return '₹'+n.toFixed(4)}
+
+// ─── TABS ────────────────────────────────────────────────
+function switchTab(tab,el){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('page-'+tab).classList.add('active');
+  el.classList.add('active');
+  const subs={calculate:'Easy Gold Loan',compare:'Rate Comparison',insights:'Portfolio Insights',closing:'Closing Interest Calculator'};
+  document.getElementById('header-sub').textContent=subs[tab];
+  const ha=document.getElementById('header-actions');
+  if(tab==='closing'){
+    ha.innerHTML='<button class="hdr-btn gold-btn" onclick="exportTxt()">📄 .txt</button><button class="hdr-btn" onclick="resetClosing()">Reset</button>';
+  } else {
+    ha.innerHTML='<div class="bell-btn">🔔</div>';
+  }
+  if(tab==='compare') buildCompare();
+  if(tab==='insights') buildInsights();
+  if(tab==='closing') calcClosing();
+}
+
+// ─── GOLD RATE ───────────────────────────────────────────
+let selectedKarat=22;
+let rates={k22:14385,k18:11880,silver:280,pavan:14385*8};
+let rateHistory=[];
+
+const FETCH_SCHEDULE=[[9,10],[14,0],[15,45]];
+const CORS_PROXIES=[
+  url=>`https://api.allorigins.win/get?url=${encodeURIComponent(url)}`,
+  url=>`https://corsproxy.io/?${encodeURIComponent(url)}`,
+  url=>`https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(url)}`,
+  url=>`https://thingproxy.freeboard.io/fetch/${url}`,
+];
+const AKGSMA_URL='https://akgsma.com/';
+
+function parseAkgsmaHTML(html){
+  const c=html.replace(/&#8377;/g,'₹').replace(/&nbsp;/g,' ').replace(/&amp;/g,'&').replace(/\r?\n/g,' ').replace(/\s{2,}/g,' ');
+  const r22  =c.match(/22K\w*\s*\(1gm\)\s*[-–]\s*(?:₹|Rs\.?)\s*([\d,]+)/i);
+  const r18  =c.match(/18K\w*\s*\(1gm\)\s*[-–]\s*(?:₹|Rs\.?)\s*([\d,]+)/i);
+  const rSilv=c.match(/^Silver\s*\(1gm\)\s*[-–]\s*(?:₹|Rs\.?)\s*([\d,]+)/im);
+  const rDate=c.match(/Today[''']?s\s+Rate\s*\(\s*([0-9]{1,2}[\/\-][0-9]{1,2}[\/\-][0-9]{2,4})\s*\)/i);
+  return {
+    k22   :r22   ?parseInt(r22[1].replace(/,/g,''))  :0,
+    k18   :r18   ?parseInt(r18[1].replace(/,/g,''))  :0,
+    silver:rSilv ?parseInt(rSilv[1].replace(/,/g,'')):0,
+    date  :rDate ?rDate[1].trim():'',
+  };
+}
+async function tryProxy(proxyFn){
+  const resp=await fetch(proxyFn(AKGSMA_URL),{signal:AbortSignal.timeout(8000)});
+  if(!resp.ok) throw new Error('HTTP '+resp.status);
+  const ct=resp.headers.get('content-type')||'';
+  if(ct.includes('json')){const j=await resp.json();return j.contents||j.data||'';}
+  return resp.text();
+}
+async function fetchGoldRate(){
+  document.getElementById('rate-time').textContent='akgsma.com · fetching…';
+  let parsed={k22:0,k18:0,silver:0,date:''},proxyOK='';
+  for(const fn of CORS_PROXIES){
+    try{
+      const raw=await tryProxy(fn);
+      if(raw.length>500&&/akgsma/i.test(raw)){
+        parsed=parseAkgsmaHTML(raw);
+        if(parsed.k22>5000&&parsed.k22<40000){proxyOK=fn(AKGSMA_URL);break;}
+      }
+    }catch(e){}
+  }
+  const now=new Date();
+  const todayStr=now.toLocaleDateString('en-IN');
+  if(parsed.k22>5000&&parsed.k22<40000){
+    const prev22=rates.k22;
+    rates.k22   =parsed.k22;
+    rates.k18   =parsed.k18||Math.round(parsed.k22*18/22);
+    rates.silver=parsed.silver||0;
+    rates.pavan =parsed.k22*8;
+    rateHistory.push({t:now,v:rates.k22});
+    if(rateHistory.length>10) rateHistory.shift();
+    document.getElementById('rate-22k').textContent='₹'+rates.k22.toLocaleString('en-IN');
+    document.getElementById('rate-18k').textContent='₹'+rates.k18.toLocaleString('en-IN');
+    document.getElementById('rate-pavan').textContent='₹'+rates.pavan.toLocaleString('en-IN');
+    const ss=document.getElementById('silver-strip');
+    if(ss&&rates.silver>0){ss.style.display='flex';document.getElementById('rate-silver').textContent='₹'+rates.silver.toLocaleString('en-IN');}
+    const diff=rates.k22-prev22,sign=diff>0?'▲':diff<0?'▼':'●';
+    const ch=document.getElementById('rate-change');
+    ch.style.color=diff>0?'var(--green2)':diff<0?'#f88':'var(--text3)';
+    ch.textContent=sign+' ₹'+Math.abs(diff)+(diff!==0?' change':' no change')+' · akgsma.com';
+    const ft=now.toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'});
+    document.getElementById('rate-time').textContent=`AKGSMA · ${parsed.date||todayStr} · updated ${ft} · next ${nextSlotLabel()}`;
+  } else {
+    const ch=document.getElementById('rate-change');
+    ch.style.color='#f88';
+    ch.textContent='⚠ Could not reach akgsma.com — tap Refresh';
+    document.getElementById('rate-time').textContent=`akgsma.com · offline · next auto-fetch ${nextSlotLabel()}`;
+  }
+  drawSparkline();
+}
+function nextSlotLabel(){
+  const now=new Date(),m=now.getHours()*60+now.getMinutes();
+  for(const [h,min] of FETCH_SCHEDULE){if(h*60+min>m) return `${String(h).padStart(2,'0')}:${String(min).padStart(2,'0')}`;}
+  return `${String(FETCH_SCHEDULE[0][0]).padStart(2,'0')}:${String(FETCH_SCHEDULE[0][1]).padStart(2,'0')} tomorrow`;
+}
+function scheduleNextFetch(){
+  const now=new Date(),m=now.getHours()*60+now.getMinutes();
+  let msUntil=null;
+  for(const [h,min] of FETCH_SCHEDULE){if(h*60+min>m){const t=new Date(now);t.setHours(h,min,0,0);msUntil=t-now;break;}}
+  if(msUntil===null){const tom=new Date(now);tom.setDate(tom.getDate()+1);tom.setHours(FETCH_SCHEDULE[0][0],FETCH_SCHEDULE[0][1],0,0);msUntil=tom-now;}
+  setTimeout(()=>fetchGoldRate().then(scheduleNextFetch),msUntil);
+}
+function drawSparkline(){
+  const canvas=document.getElementById('rate-sparkline');
+  if(!canvas) return;
+  const dpr=window.devicePixelRatio||1,W=canvas.offsetWidth||320,H=48;
+  canvas.width=W*dpr;canvas.height=H*dpr;
+  const ctx=canvas.getContext('2d');ctx.scale(dpr,dpr);ctx.clearRect(0,0,W,H);
+  ctx.fillStyle='rgba(28,28,28,0.6)';
+  if(ctx.roundRect)ctx.roundRect(0,0,W,H,6);else ctx.rect(0,0,W,H);
+  ctx.fill();
+  if(rateHistory.length<2){
+    ctx.fillStyle='rgba(212,160,23,0.5)';ctx.font='10px DM Sans';ctx.textAlign='center';
+    ctx.fillText('₹'+rates.k22.toLocaleString('en-IN')+' · graph builds with each fetch',W/2,H/2+4);
+    const lbl=document.getElementById('graph-range-label');
+    if(lbl) lbl.textContent='₹'+rates.k22.toLocaleString('en-IN')+(rateHistory.length===0?' (today)':'');
+    return;
+  }
+  const vals=rateHistory.map(r=>r.v),minV=Math.min(...vals),maxV=Math.max(...vals),range=maxV-minV||200;
+  const pad=8,pw=W-pad*2,ph=H-pad*2-10;
+  ctx.strokeStyle='rgba(255,255,255,0.04)';ctx.lineWidth=0.5;
+  [0.33,0.66].forEach(f=>{ctx.beginPath();ctx.moveTo(pad,pad+ph*f);ctx.lineTo(W-pad,pad+ph*f);ctx.stroke();});
+  const pts=vals.map((v,i)=>({x:pad+i*(pw/(vals.length-1)),y:pad+ph*(1-(v-minV)/range)}));
+  const g=ctx.createLinearGradient(0,pad,0,H-pad);
+  g.addColorStop(0,'rgba(212,160,23,0.3)');g.addColorStop(1,'rgba(212,160,23,0.01)');
+  ctx.beginPath();ctx.moveTo(pts[0].x,H-pad-10);
+  pts.forEach(p=>ctx.lineTo(p.x,p.y));
+  ctx.lineTo(pts[pts.length-1].x,H-pad-10);ctx.closePath();
+  ctx.fillStyle=g;ctx.fill();
+  ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));
+  ctx.strokeStyle='#D4A017';ctx.lineWidth=1.5;ctx.lineJoin='round';ctx.stroke();
+  pts.forEach((p,i)=>{ctx.beginPath();ctx.arc(p.x,p.y,2.5,0,Math.PI*2);ctx.fillStyle=(i===pts.length-1)?'#f0b429':'rgba(212,160,23,0.7)';ctx.fill();});
+  [[pts[0],rateHistory[0]],[pts[pts.length-1],rateHistory[rateHistory.length-1]]].forEach(([p,r])=>{
+    ctx.fillStyle='rgba(160,160,160,0.7)';ctx.font='8px DM Mono';ctx.textAlign='center';
+    ctx.fillText(r.t.toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'}),p.x,H-1);
+  });
+  const lbl=document.getElementById('graph-range-label');
+  if(lbl) lbl.textContent='₹'+minV.toLocaleString('en-IN')+' – ₹'+maxV.toLocaleString('en-IN');
+}
+function refreshRate(){fetchGoldRate();}
+function selectKarat(k,el){
+  document.querySelectorAll('.rate-pill').forEach(p=>p.classList.remove('active'));
+  el.classList.add('active');
+  selectedKarat=k;
+  if(k===22&&rates.k22>0) document.getElementById('inp-rate').value=rates.k22;
+  else if(k===18&&rates.k18>0) document.getElementById('inp-rate').value=rates.k18;
+  calc();
+}
+
+// ─── REQUIRED AMOUNT HELPERS ─────────────────────────────
+function getMaxLoan(){
+  const wt=parseFloat(document.getElementById('inp-weight').value)||0;
+  const rate=parseFloat(document.getElementById('inp-rate').value)||0;
+  const ltv=parseFloat(document.getElementById('inp-ltv').value)||75;
+  return wt*rate*(ltv/100);
+}
+
+// Called when user directly types into required amount
+function onReqInput(){
+  const maxLoan=getMaxLoan();
+  const reqEl=document.getElementById('inp-required');
+  let val=parseFloat(reqEl.value)||0;
+  if(val>maxLoan){
+    val=maxLoan;
+    reqEl.value=Math.round(maxLoan);
+  }
+  updateQuickBtnState(val,maxLoan);
+  calc();
+}
+
+function adjRequired(delta){
+  const maxLoan=getMaxLoan();
+  const el=document.getElementById('inp-required');
+  let val=(parseFloat(el.value)||0)+delta;
+  val=Math.max(0,Math.min(maxLoan,val));
+  el.value=Math.round(val);
+  updateQuickBtnState(val,maxLoan);
+  calc();
+}
+
+function setReqPct(pct){
+  const maxLoan=getMaxLoan();
+  const val=maxLoan*(pct/100);
+  document.getElementById('inp-required').value=Math.round(val);
+  updateQuickBtnState(val,maxLoan);
+  calc();
+}
+
+function updateQuickBtnState(val,maxLoan){
+  document.querySelectorAll('.req-quick-btn').forEach(b=>b.classList.remove('sel'));
+  if(maxLoan>0){
+    const pct=val/maxLoan*100;
+    if(Math.abs(pct-100)<0.5) document.querySelectorAll('.req-quick-btn')[3].classList.add('sel');
+    else if(Math.abs(pct-75)<0.5) document.querySelectorAll('.req-quick-btn')[2].classList.add('sel');
+    else if(Math.abs(pct-60)<0.5) document.querySelectorAll('.req-quick-btn')[1].classList.add('sel');
+    else if(Math.abs(pct-50)<0.5) document.querySelectorAll('.req-quick-btn')[0].classList.add('sel');
+  }
+}
+
+// ─── MAIN CALC ───────────────────────────────────────────
+function adj(field,delta){
+  const ids={weight:'inp-weight',rate:'inp-rate',interest:'inp-interest',proc:'inp-proc',ltv:'inp-ltv'};
+  const el=document.getElementById(ids[field]);
+  let val=parseFloat(el.value||0)+delta;
+  if(field==='ltv') val=Math.max(1,Math.min(100,val));
+  el.value=val.toFixed(field==='weight'?1:field==='proc'?3:0);
+  calc();
+}
+
+function calc(){
+  const wt      = parseFloat(document.getElementById('inp-weight').value)||0;
+  const rate    = parseFloat(document.getElementById('inp-rate').value)||0;
+  const interest= parseFloat(document.getElementById('inp-interest').value)||18;
+  const proc    = parseFloat(document.getElementById('inp-proc').value)||0.75;
+  const ltv     = parseFloat(document.getElementById('inp-ltv').value)||75;
+
+  const goldVal = wt * rate;
+  const maxLoan = goldVal * (ltv / 100);
+
+  // ── Required amount: auto-init if 0 or above max ──
+  const reqEl   = document.getElementById('inp-required');
+  let   reqAmt  = parseFloat(reqEl.value) || 0;
+  if (reqAmt <= 0 || reqAmt > maxLoan) {
+    reqAmt = maxLoan;
+    reqEl.value = Math.round(maxLoan);
+    updateQuickBtnState(maxLoan, maxLoan);
+  }
+
+  // Processing is on required (loan) amount
+  const procAmt  = reqAmt * (proc / 100);
+  const handCash = reqAmt - procAmt;
+  const hcPct    = reqAmt > 0 ? (handCash / reqAmt * 100) : (100 - proc);
+  const yieldPct = Math.round(hcPct);
+
+  // Required vs max percentage
+  const reqOfGold = goldVal > 0 ? (reqAmt / goldVal * 100) : 0;
+  const reqOfMax  = maxLoan > 0 ? (reqAmt / maxLoan * 100) : 100;
+
+  // Interest on required amount
+  const yearlyInt  = reqAmt * (interest / 100);
+  const monthlyInt = yearlyInt / 12;
+  const dailyInt   = yearlyInt / 365;
+
+  // ── HERO (shows required amount as hand cash) ──
+  document.getElementById('hero-hand-cash').textContent  = fmt(handCash);
+  document.getElementById('hero-hand-cash-sub').textContent = fmtFull(handCash)+' total';
+  document.getElementById('yield-pct').textContent = yieldPct+'%';
+  const circ = 2*Math.PI*30;
+  document.getElementById('yield-circle').setAttribute('stroke-dashoffset',(circ*(1-yieldPct/100)).toFixed(1));
+
+  // ── LOAN ELIGIBILITY CARD ──
+  document.getElementById('la-max-loan').textContent    = fmtFull(maxLoan);
+  document.getElementById('la-max-loan-sub').textContent= fmtFull(goldVal)+' × '+ltv+'%';
+  document.getElementById('la-ltv-badge').textContent   = ltv+'% LTV';
+  document.getElementById('req-max-inline').textContent = fmtFull(maxLoan);
+  document.getElementById('req-bar-end-label').textContent = fmtFull(maxLoan)+' max';
+
+  // Progress bar fill + colour
+  const fill = document.getElementById('req-bar-fill');
+  fill.style.width = Math.min(100, reqOfMax).toFixed(1)+'%';
+  fill.className   = 'req-bar-fill '+(reqOfMax>=99.5?'req-bar-full':reqOfMax>=75?'req-bar-high':reqOfMax>=50?'req-bar-mid':'req-bar-low');
+
+  const shortfall = maxLoan - reqAmt;
+  document.getElementById('req-bar-pct').textContent   = reqOfMax.toFixed(1)+'% of max';
+  document.getElementById('req-bar-diff').textContent  = shortfall > 0 ? '₹'+Math.round(shortfall).toLocaleString('en-IN')+' unutilised' : 'Full eligibility';
+
+  // Hand cash strip
+  document.getElementById('req-hc-val').textContent    = fmtFull(handCash);
+  document.getElementById('req-hc-sub').textContent    = fmtFull(handCash)+' exact';
+  document.getElementById('req-proc-deduct').textContent= '−'+fmtFull(procAmt);
+  document.getElementById('req-yield-pill').textContent = yieldPct+'% yield';
+
+  // ── DISBURSEMENT BREAKDOWN ──
+  const ltvPct  = goldVal > 0 ? ltv : 0;
+  const procPct = reqAmt  > 0 ? proc : 0;
+
+  document.getElementById('val-gold-value').textContent = fmt(goldVal);
+  document.getElementById('val-max-loan').textContent   = fmt(maxLoan);
+  document.getElementById('val-req-loan').textContent   = fmt(reqAmt);
+  document.getElementById('val-proc').textContent       = fmt(procAmt);
+  document.getElementById('val-hand-cash').textContent  = fmt(handCash);
+
+  document.getElementById('bar-ltv').style.width  = ltvPct.toFixed(1)+'%';
+  document.getElementById('bar-req').style.width  = reqOfGold.toFixed(1)+'%';
+  document.getElementById('bar-proc').style.width = (reqAmt>0?(procAmt/goldVal*100):0).toFixed(1)+'%';
+  document.getElementById('bar-hc').style.width   = (goldVal>0?(handCash/goldVal*100):0).toFixed(1)+'%';
+
+  document.getElementById('badge-ltv').textContent  = ltvPct.toFixed(0)+'%';
+  document.getElementById('badge-req').textContent  = reqOfGold.toFixed(1)+'%';
+  document.getElementById('badge-proc').textContent = procPct.toFixed(1)+'%';
+  document.getElementById('badge-hc').textContent   = yieldPct+'%';
+
+  // ── METRICS ──
+  document.getElementById('m-gold').textContent      = fmt(goldVal);
+  document.getElementById('m-gold-sub').textContent  = fmtMono(goldVal);
+  document.getElementById('m-maxloan').textContent   = fmt(maxLoan);
+  document.getElementById('m-maxloan-sub').textContent= fmtMono(maxLoan);
+  document.getElementById('m-proc').textContent      = fmt(procAmt);
+  document.getElementById('m-proc-sub').textContent  = fmtMono(procAmt);
+  document.getElementById('m-yearly').textContent    = fmt(yearlyInt);
+  document.getElementById('m-yearly-sub').textContent= fmtMono(yearlyInt);
+  document.getElementById('m-monthly').textContent   = fmt(monthlyInt);
+  document.getElementById('m-monthly-sub').textContent= 'on req. amt';
+  document.getElementById('m-daily').textContent     = fmt(dailyInt);
+  document.getElementById('m-daily-sub').textContent = '₹'+dailyInt.toFixed(2)+'/day';
+
+  // ── 18 vs 24 comparison (on required amount) ──
+  const mo18=reqAmt*0.18/12, day18=reqAmt*0.18/365, yr18=reqAmt*0.18;
+  const mo24=reqAmt*0.24/12, day24=reqAmt*0.24/365, yr24=reqAmt*0.24;
+  const hc18=reqAmt-reqAmt*(proc/100), hc24=reqAmt-reqAmt*(proc/100);
+  document.getElementById('cmp18-hc').textContent  = fmt(hc18);
+  document.getElementById('cmp18-pct').textContent = yieldPct+'%';
+  document.getElementById('cmp18-mo').textContent  = fmt(mo18);
+  document.getElementById('cmp18-day').textContent = '₹'+day18.toFixed(2);
+  document.getElementById('cmp18-yr').textContent  = fmt(yr18);
+  document.getElementById('cmp24-hc').textContent  = fmt(hc24);
+  document.getElementById('cmp24-pct').textContent = yieldPct+'%';
+  document.getElementById('cmp24-mo').textContent  = fmt(mo24);
+  document.getElementById('cmp24-day').textContent = '₹'+day24.toFixed(2);
+  document.getElementById('cmp24-yr').textContent  = fmt(yr24);
+  document.getElementById('extra-monthly').textContent = '+'+fmt(mo24-mo18);
+
+  // Insights sync
+  document.getElementById('ins-rate').textContent  = interest+'%';
+  document.getElementById('ins-proc').textContent  = proc+'%';
+  document.getElementById('ins-daily').textContent = fmt(dailyInt);
+  document.getElementById('ins-yield').textContent = yieldPct+'%';
+  buildAccrual(reqAmt, interest);
+}
+
+// ─── ORNAMENTS ───────────────────────────────────────────
+let ornaments=[];
+function toggleOrn(){
+  const tog=document.getElementById('orn-toggle');
+  const body=document.getElementById('orn-body');
+  const on=tog.classList.toggle('on');
+  tog.textContent=on?'ON':'OFF';
+  body.style.display=on?'block':'none';
+  const wtInput=document.getElementById('inp-weight');
+  const wMinus=document.getElementById('btn-weight-minus');
+  const wPlus=document.getElementById('btn-weight-plus');
+  if(on){
+    wtInput.setAttribute('readonly','true');
+    wtInput.style.opacity='0.5';
+    wtInput.style.borderColor='var(--border2)';
+    wMinus.style.opacity='0.35';wMinus.style.pointerEvents='none';
+    wPlus.style.opacity='0.35';wPlus.style.pointerEvents='none';
+    const lockIcon=document.createElement('span');
+    lockIcon.id='wt-lock-icon';
+    lockIcon.style.cssText='font-size:11px;color:var(--gold);margin-left:4px;';
+    lockIcon.textContent='🔒 locked';
+    const lbl=wtInput.closest('.input-row').querySelector('.input-label');
+    if(lbl&&!document.getElementById('wt-lock-icon')) lbl.appendChild(lockIcon);
+  } else {
+    wtInput.removeAttribute('readonly');
+    wtInput.style.opacity='1';
+    wtInput.style.borderColor='var(--gold)';
+    wMinus.style.opacity='1';wMinus.style.pointerEvents='auto';
+    wPlus.style.opacity='1';wPlus.style.pointerEvents='auto';
+    const li=document.getElementById('wt-lock-icon');
+    if(li) li.remove();
+  }
+}
+function addOrnament(){
+  const name=document.getElementById('orn-name').value||'Item '+(ornaments.length+1);
+  const wt=parseFloat(document.getElementById('orn-wt').value)||0;
+  if(wt<=0){alert('Enter a weight > 0');return;}
+  ornaments.push({name,wt});
+  document.getElementById('orn-name').value='';
+  document.getElementById('orn-wt').value='0.0000';
+  renderOrnaments();
+}
+function removeOrnament(i){ornaments.splice(i,1);renderOrnaments();}
+function renderOrnaments(){
+  const list=document.getElementById('orn-list');
+  const total=ornaments.reduce((s,o)=>s+o.wt,0);
+  list.innerHTML=ornaments.map((o,i)=>`
+    <div class="orn-item">
+      <span class="orn-item-name">${o.name}</span>
+      <span style="display:flex;align-items:center;gap:8px">
+        <span class="orn-item-val">${o.wt.toFixed(4)} g</span>
+        <span class="orn-del" onclick="removeOrnament(${i})">✕</span>
+      </span>
+    </div>`).join('');
+  const tot=document.getElementById('orn-total');
+  const apply=document.getElementById('orn-apply-btn');
+  if(ornaments.length>0){
+    tot.style.display='flex';
+    document.getElementById('orn-total-val').textContent=total.toFixed(4)+' g';
+    apply.style.display='block';
+  } else {
+    tot.style.display='none';
+    apply.style.display='none';
+  }
+}
+function applyOrnTotal(){
+  const total=ornaments.reduce((s,o)=>s+o.wt,0);
+  document.getElementById('inp-weight').value=total.toFixed(4);
+  calc();
+}
+
+// ─── COMPARE PAGE ────────────────────────────────────────
+const compareRates=[18,20,24,28];
+let selectedCompareRate=18;
+function buildCompare(){
+  const wt=parseFloat(document.getElementById('inp-weight').value)||100;
+  const grate=parseFloat(document.getElementById('inp-rate').value)||12000;
+  const proc=parseFloat(document.getElementById('inp-proc').value)||0.75;
+  const ltv=parseFloat(document.getElementById('inp-ltv').value)||75;
+  const reqAmt=parseFloat(document.getElementById('inp-required').value)||0;
+  const chips=document.getElementById('compare-rate-chips');
+  chips.innerHTML=compareRates.map(r=>`
+    <div class="rate-chip ${r===selectedCompareRate?'active':''}" onclick="selectCompareRate(${r},this)">${r}%</div>`).join('');
+  renderCompareTable(wt*grate,proc,ltv,reqAmt);
+  calcRenew();
+}
+function selectCompareRate(r,el){
+  selectedCompareRate=r;
+  document.querySelectorAll('.rate-chip').forEach(c=>c.classList.remove('active'));
+  el.classList.add('active');
+  const wt=parseFloat(document.getElementById('inp-weight').value)||100;
+  const grate=parseFloat(document.getElementById('inp-rate').value)||12000;
+  const proc=parseFloat(document.getElementById('inp-proc').value)||0.75;
+  const ltv=parseFloat(document.getElementById('inp-ltv').value)||75;
+  const reqAmt=parseFloat(document.getElementById('inp-required').value)||0;
+  renderCompareTable(wt*grate,proc,ltv,reqAmt);
+}
+function renderCompareTable(goldVal,proc,ltv,reqAmt){
+  const r=selectedCompareRate;
+  const maxLoan=goldVal*(ltv/100);
+  const loan=reqAmt>0?Math.min(reqAmt,maxLoan):maxLoan;
+  const procAmt=loan*(proc/100);
+  const hc=loan-procAmt;
+  const monthly=loan*(r/100)/12;
+  const daily=loan*(r/100)/365;
+  const yearly=loan*(r/100);
+  document.getElementById('compare-table').innerHTML=`
+    <div style="margin-bottom:10px">
+      <div class="result-bar-row">
+        <div class="result-bar-label"><span class="result-bar-name">Gold Value</span><span class="result-bar-val">${fmtFull(goldVal)}</span></div>
+        <div class="bar-track"><div class="bar-fill bar-gold" style="width:100%"></div></div>
+      </div>
+      <div class="result-bar-row">
+        <div class="result-bar-label"><span class="result-bar-name">Max Loan (${ltv}% LTV)</span><span class="result-bar-val">${fmtFull(maxLoan)}</span></div>
+        <div class="bar-track"><div class="bar-fill bar-blue" style="width:${ltv}%"></div></div>
+      </div>
+      <div class="result-bar-row">
+        <div class="result-bar-label"><span class="result-bar-name">Required Loan</span><span class="result-bar-val">${fmtFull(loan)}</span></div>
+        <div class="bar-track"><div class="bar-fill bar-green" style="width:${goldVal>0?(loan/goldVal*100).toFixed(1):0}%"></div></div>
+      </div>
+      <div class="result-bar-row">
+        <div class="result-bar-label"><span class="result-bar-name">Processing (${proc}%)</span><span class="result-bar-val">−${fmtFull(procAmt)}</span></div>
+        <div class="bar-track"><div class="bar-fill bar-red" style="width:${proc}%"></div></div>
+      </div>
+      <div class="result-bar-row" style="margin-bottom:0">
+        <div class="result-bar-label"><span class="result-bar-name">Hand Cash</span><span class="result-bar-val">${fmtFull(hc)}</span></div>
+        <div class="bar-track"><div class="bar-fill bar-green" style="width:${loan>0?(hc/loan*100).toFixed(1):0}%"></div></div>
+      </div>
+    </div>
+    <div style="border-top:0.5px solid var(--border);padding-top:12px">
+      <div class="summary-row"><span class="summary-lbl">Monthly Interest (${r}%)</span><span class="summary-val gold">${fmtFull(monthly)}</span></div>
+      <div class="summary-row"><span class="summary-lbl">Daily Interest</span><span class="summary-val gold">${'₹'+daily.toFixed(2)}</span></div>
+      <div class="summary-row" style="border-bottom:none"><span class="summary-lbl">Yearly Interest</span><span class="summary-val gold">${fmtFull(yearly)}</span></div>
+    </div>`;
+}
+
+// ─── GOLD RENEW ──────────────────────────────────────────
+function adjRenew(field,delta){
+  const ids={rate:'renew-rate',days:'renew-days'};
+  const el=document.getElementById(ids[field]);
+  el.value=Math.max(0,(parseFloat(el.value||0)+delta));
+  calcRenew();
+}
+function calcRenew(){
+  const loan=parseFloat(document.getElementById('renew-loan').value)||0;
+  const rate=parseFloat(document.getElementById('renew-rate').value)||24;
+  const days=parseFloat(document.getElementById('renew-days').value)||31;
+  const wt=parseFloat(document.getElementById('renew-wt').value)||0;
+  const grate=parseFloat(document.getElementById('renew-grate').value)||0;
+  const proc=parseFloat(document.getElementById('renew-proc').value)||0.6;
+  const annualInt=loan*(rate/100),dailyInt=annualInt/365,closingInt=dailyInt*days,closingTotal=loan+closingInt;
+  const newVal=wt*grate,procAmt=newVal*(proc/100),newLoanAmt=newVal-procAmt,netCash=newLoanAmt-closingTotal;
+  const isPositive=netCash>=0;
+  document.getElementById('renew-result').innerHTML=`
+    <div style="border-top:0.5px solid var(--border);padding-top:14px;margin-top:14px">
+      <div class="summary-row"><span class="summary-lbl">Closing Total (Old Loan)</span><span class="summary-val" style="color:#f88">${fmtFull(closingTotal)}</span></div>
+      <div class="summary-row"><span class="summary-lbl">New Loan Value</span><span class="summary-val gold">${fmtFull(newVal)}</span></div>
+      <div class="summary-row"><span class="summary-lbl">Processing (${proc}%)</span><span class="summary-val" style="color:var(--text3)">−${fmtFull(procAmt)}</span></div>
+      <div class="summary-row"><span class="summary-lbl">New Loan Amount</span><span class="summary-val gold">${fmtFull(newLoanAmt)}</span></div>
+      <div style="height:0.5px;background:var(--border2);margin:8px 0"></div>
+      <div class="summary-total"><span>Net Cash to Customer</span><span class="summary-total-val" style="color:${isPositive?'var(--green2)':'#f88'}">${isPositive?'+':''}${fmtFull(netCash)}</span></div>
+    </div>`;
+}
+
+// ─── INSIGHTS ────────────────────────────────────────────
+function buildInsights(){
+  const interest=parseFloat(document.getElementById('inp-interest').value)||18;
+  const proc=parseFloat(document.getElementById('inp-proc').value)||0.75;
+  const reqAmt=parseFloat(document.getElementById('inp-required').value)||0;
+  const ltv=parseFloat(document.getElementById('inp-ltv').value)||75;
+  const goldVal=(parseFloat(document.getElementById('inp-weight').value)||0)*(parseFloat(document.getElementById('inp-rate').value)||0);
+  const maxLoan=goldVal*(ltv/100);
+  const loan=reqAmt>0?Math.min(reqAmt,maxLoan):maxLoan;
+  buildAccrual(loan,interest);
+  document.getElementById('ins-rate').textContent=interest+'%';
+  document.getElementById('ins-proc').textContent=proc+'%';
+  document.getElementById('ins-daily').textContent=fmt(loan*(interest/100)/365);
+  document.getElementById('ins-yield').textContent=Math.round(100-proc)+'%';
+}
+function buildAccrual(loanAmt,interest){
+  const dailyInt=loanAmt*(interest/100)/365;
+  const periods=[30,60,90,120,150,180,365];
+  const maxInt=dailyInt*365;
+  document.getElementById('accrual-table').innerHTML=periods.map(d=>{
+    const intAmt=dailyInt*d,total=loanAmt+intAmt,pct=maxInt>0?(intAmt/maxInt*100):0;
+    return `<div class="qref-row">
+      <span class="qref-days">${d} days</span>
+      <div class="qref-bar"><div class="qref-fill" style="width:${pct.toFixed(1)}%"></div></div>
+      <div style="text-align:right">
+        <div class="qref-int">${fmt(intAmt)}</div>
+        <div class="qref-total">total ${fmt(total)}</div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+// ─── CLOSING ─────────────────────────────────────────────
+function adjCl(field,delta){
+  const ids={rate:'cl-rate',days:'cl-days'};
+  const el=document.getElementById(ids[field]);
+  el.value=Math.max(0,(parseFloat(el.value||0)+delta));
+  calcClosing();
+}
+function calcClosing(){
+  const principal=parseFloat(document.getElementById('cl-amount').value)||0;
+  const rate=parseFloat(document.getElementById('cl-rate').value)||24;
+  const days=parseFloat(document.getElementById('cl-days').value)||166;
+  const annualInt=principal*(rate/100),dailyInt=annualInt/365,closingInt=dailyInt*days,totalClosing=principal+closingInt,monthlyInt=annualInt/12;
+  const intPct=totalClosing>0?(closingInt/totalClosing*100):0,prinPct=100-intPct;
+  document.getElementById('closing-hero-wrap').innerHTML=`
+    <div class="closing-hero">
+      <div class="closing-big-label">Total Closing Amount</div>
+      <div class="closing-big-val">${fmt(totalClosing)}</div>
+      <div class="closing-big-sub">${fmtFull(totalClosing)}</div>
+      <div style="display:flex;align-items:center;gap:12px;margin-top:14px">
+        <div style="flex:1">
+          <div class="closing-bar">
+            <div class="closing-bar-principal" style="width:${prinPct.toFixed(1)}%"></div>
+            <div class="closing-bar-interest" style="width:${intPct.toFixed(1)}%"></div>
+          </div>
+        </div>
+        <div style="background:rgba(255,255,255,.08);padding:8px 14px;border-radius:20px;font-size:15px;font-weight:700;color:var(--gold2)">${intPct.toFixed(0)}%<div style="font-size:9px;color:var(--text3);font-weight:400">interest</div></div>
+      </div>
+      <div class="closing-legend">
+        <div class="closing-legend-item"><div class="closing-legend-dot" style="background:var(--green2)"></div>Principal</div>
+        <div class="closing-legend-item"><div class="closing-legend-dot" style="background:var(--gold2)"></div>Interest</div>
+      </div>
+    </div>`;
+  document.getElementById('calc-steps').innerHTML=`
+    <div class="calc-step">
+      <div class="step-num step-1">1</div>
+      <div class="step-info"><div class="step-formula">Loan Amount × Annual Rate</div><div class="step-name">Annual Interest</div></div>
+      <div><div class="step-val">${fmt(annualInt)}</div><div class="step-val-sub">${fmtFull(annualInt)}</div></div>
+    </div>
+    <div class="calc-step">
+      <div class="step-num step-2">2</div>
+      <div class="step-info"><div class="step-formula">Annual Interest ÷ 365</div><div class="step-name">Daily Interest</div></div>
+      <div><div class="step-val">₹${dailyInt.toFixed(2)}</div><div class="step-val-sub">₹${dailyInt.toFixed(2)}</div></div>
+    </div>
+    <div class="calc-step">
+      <div class="step-num step-3">3</div>
+      <div class="step-info"><div class="step-formula">Daily Interest × ${days} days</div><div class="step-name">Closing Interest</div></div>
+      <div><div class="step-val">${fmt(closingInt)}</div><div class="step-val-sub">${fmtFull(closingInt)}</div></div>
+    </div>`;
+  document.getElementById('closing-summary').innerHTML=`
+    <div class="summary-row">
+      <div style="display:flex;align-items:center"><span class="summary-icon">🏦</span><span class="summary-lbl">Loan Principal</span></div>
+      <span class="summary-val green">${fmtFull(principal)}</span>
+    </div>
+    <div class="summary-row">
+      <div style="display:flex;align-items:center"><span class="summary-icon">📈</span><span class="summary-lbl">Closing Interest (${days} days @ ${rate}%)</span></div>
+      <span class="summary-val gold">+${fmtFull(closingInt)}</span>
+    </div>
+    <div style="height:1px;background:var(--border2);margin:8px 0"></div>
+    <div class="summary-total"><span>Total Closing Amount</span><span class="summary-total-val">${fmtFull(totalClosing)}</span></div>`;
+  document.getElementById('cl-daily-val').textContent='₹'+dailyInt.toFixed(2);
+  document.getElementById('cl-monthly-val').textContent='₹'+monthlyInt.toFixed(2);
+  if(typeof ciEnabled!=='undefined'&&ciEnabled) calcCI();
+  document.getElementById('qref-sub').textContent=`Closing interest at ${rate}% on ${fmtFull(principal)}`;
+  const periods=[30,60,90,120,150,180,365],maxInt=dailyInt*365;
+  document.getElementById('qref-rows').innerHTML=periods.map(d=>{
+    const intAmt=dailyInt*d,tot=principal+intAmt,pct=maxInt>0?(intAmt/maxInt*100):0;
+    return `<div class="qref-row">
+      <span class="qref-days">${d} days</span>
+      <div class="qref-bar"><div class="qref-fill" style="width:${pct.toFixed(1)}%"></div></div>
+      <div style="text-align:right"><div class="qref-int">${fmt(intAmt)}</div><div class="qref-total">total ${fmt(tot)}</div></div>
+    </div>`;
+  }).join('');
+}
+
+// ─── GLO / DATE ──────────────────────────────────────────
+let gloCounter=431;
+function autoGLO(){gloCounter++;document.getElementById('cl-glo').value='GLO-'+gloCounter;}
+function openDatePicker(){document.getElementById('cl-date-hidden').click();}
+function onDateChange(){
+  const val=document.getElementById('cl-date-hidden').value;
+  if(!val) return;
+  const d=new Date(val+'T00:00:00');
+  document.getElementById('cl-date-display').textContent=d.toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'});
+  const today=new Date();today.setHours(0,0,0,0);
+  const loanDay=new Date(val+'T00:00:00');loanDay.setHours(0,0,0,0);
+  const diffDays=Math.max(0,Math.round((today-loanDay)/(1000*60*60*24)));
+  if(diffDays>0){document.getElementById('cl-days').value=diffDays;calcClosing();}
+}
+function initDateDisplay(){
+  const today=new Date();
+  document.getElementById('cl-date-display').textContent=today.toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'});
+  document.getElementById('cl-date-hidden').value=today.toISOString().split('T')[0];
+}
+function resetClosing(){
+  document.getElementById('cl-amount').value=445000;
+  document.getElementById('cl-rate').value=24;
+  document.getElementById('cl-days').value=166;
+  document.getElementById('cl-cust-name').value='';
+  document.getElementById('cl-glo').value='';
+  document.getElementById('cl-phone').value='';
+  initDateDisplay();calcClosing();
+}
+function exportTxt(){
+  const p=parseFloat(document.getElementById('cl-amount').value)||0;
+  const r=parseFloat(document.getElementById('cl-rate').value)||0;
+  const d=parseFloat(document.getElementById('cl-days').value)||0;
+  const name=document.getElementById('cl-cust-name').value||'—';
+  const glo=document.getElementById('cl-glo').value||'—';
+  const phone=document.getElementById('cl-phone').value||'—';
+  const date=document.getElementById('cl-date-display').textContent||'—';
+  const ann=p*(r/100),day=ann/365,int=day*d,tot=p+int;
+  const txt=`FORTUNE CAPITAL — CLOSING SUMMARY\n${'='.repeat(36)}\nCustomer: ${name}\nLoan ID: ${glo}\nPhone: ${phone}\nLoan Date: ${date}\n${'─'.repeat(36)}\nPrincipal: ${fmtFull(p)}\nRate: ${r}% p.a.\nDays: ${d}\nAnnual Interest: ${fmtFull(ann)}\nDaily Interest: ₹${day.toFixed(2)}\nClosing Interest: ${fmtFull(int)}\nTOTAL CLOSING: ${fmtFull(tot)}\nGenerated: ${new Date().toLocaleString('en-IN')}`;
+  const a=document.createElement('a');
+  a.href='data:text/plain,'+encodeURIComponent(txt);
+  a.download='closing-summary.txt';a.click();
+}
+
+// ─── COMPOUND INTEREST ──────────────────────────────────
+let ciEnabled=false;
+function toggleCI(){
+  ciEnabled=!ciEnabled;
+  const btn=document.getElementById('ci-on-off');
+  btn.textContent=ciEnabled?'ON':'OFF';
+  btn.classList.toggle('on',ciEnabled);
+  document.getElementById('ci-body').style.display=ciEnabled?'block':'none';
+  document.getElementById('ci-table-card').style.display=ciEnabled?'block':'none';
+  if(ciEnabled) calcCI();
+}
+function adjCI(delta){
+  const inp=document.getElementById('ci-freq-input');
+  const presets=[1,2,4,12,52,365];
+  let cur=parseInt(inp.value)||365;
+  if(delta>0){const next=presets.find(p=>p>cur);inp.value=next||365;}
+  else{const prev=[...presets].reverse().find(p=>p<cur);inp.value=prev||1;}
+  calcCI();
+}
+function onCIFreqInput(){calcCI();}
+function calcCI(){
+  if(!ciEnabled) return;
+  const principal=parseFloat(document.getElementById('cl-amount').value)||0;
+  const rateAnn=parseFloat(document.getElementById('cl-rate').value)||0;
+  const days=parseFloat(document.getElementById('cl-days').value)||0;
+  const n=Math.max(1,parseInt(document.getElementById('ci-freq-input').value)||365);
+  const simpleInt=principal*(rateAnn/100)*(days/365),simpleTotal=principal+simpleInt;
+  const t=days/365,r=rateAnn/100;
+  const effRate=Math.pow(1+r/n,n)-1;
+  const ciTotal=principal*Math.pow(1+r/n,n*t),ciInt=ciTotal-principal,extra=ciInt-simpleInt;
+  const freqLabels={365:'Daily',52:'Weekly',12:'Monthly',4:'Quarterly',2:'Half-Yearly',1:'Annually'};
+  const freqLabel=freqLabels[n]||n+'/yr';
+  document.getElementById('ci-result').innerHTML=`
+    <div class="eff-rate-pill">⚡ Effective Annual Rate: ${(effRate*100).toFixed(4)}%</div>
+    <div class="ci-result-hero">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px">
+        <div>
+          <div style="font-size:9px;color:var(--text3);letter-spacing:1px;text-transform:uppercase;margin-bottom:4px">Simple Closing</div>
+          <div style="font-size:18px;font-weight:700;color:var(--green2);font-family:'DM Mono',monospace">${fmtFull(simpleTotal)}</div>
+          <div style="font-size:10px;color:var(--text3);margin-top:2px">+${fmtFull(simpleInt)} interest</div>
+        </div>
+        <div>
+          <div style="font-size:9px;color:#60a5fa;letter-spacing:1px;text-transform:uppercase;margin-bottom:4px">Compound Closing</div>
+          <div style="font-size:18px;font-weight:700;color:#60a5fa;font-family:'DM Mono',monospace">${fmtFull(ciTotal)}</div>
+          <div style="font-size:10px;color:var(--text3);margin-top:2px">+${fmtFull(ciInt)} interest</div>
+        </div>
+      </div>
+      <div style="height:0.5px;background:rgba(255,255,255,.07);margin-bottom:10px"></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+        <div style="background:rgba(255,255,255,.04);border-radius:8px;padding:8px 10px">
+          <div style="font-size:9px;color:var(--text3);margin-bottom:2px">Freq</div>
+          <div style="font-size:12px;font-weight:700;color:var(--text)">${freqLabel}</div>
+        </div>
+        <div style="background:rgba(255,255,255,.04);border-radius:8px;padding:8px 10px">
+          <div style="font-size:9px;color:var(--text3);margin-bottom:2px">Period</div>
+          <div style="font-size:12px;font-weight:700;color:var(--text)">${days} days</div>
+        </div>
+      </div>
+    </div>
+    <div class="ci-diff-row">
+      <div><div class="ci-diff-lbl">Extra vs Simple Interest</div><div style="font-size:10px;color:var(--text3);margin-top:1px">${freqLabel} compounding premium</div></div>
+      <div class="ci-diff-val">+${fmtFull(extra)}</div>
+    </div>`;
+  buildCITable(principal,rateAnn,n,days);
+}
+function buildCITable(principal,rateAnn,n,days){
+  const r=rateAnn/100,t=days/365,totalPer=Math.max(1,Math.round(n*t)),showMax=Math.min(totalPer,12);
+  let balance=principal,cumInt=0,rows='';
+  for(let i=1;i<=showMax;i++){
+    const intEarned=balance*(r/n);
+    cumInt+=intEarned;balance+=intEarned;
+    const growth=(balance-principal)/principal;
+    rows+=`<div class="ci-step-row">
+      <div><div class="ci-period-badge">${i}</div></div>
+      <div class="ci-val-green">${fmt(balance)}</div>
+      <div class="ci-val-gold">${fmt(intEarned)}</div>
+      <div class="ci-val-blue">${(growth*100).toFixed(2)}%</div>
+    </div>`;
+  }
+  if(totalPer>showMax) rows+=`<div style="padding:8px 0;font-size:11px;color:var(--text3);text-align:center">… ${totalPer-showMax} more periods not shown</div>`;
+  document.getElementById('ci-step-table').innerHTML=`
+    <div class="ci-step-header"><div>#</div><div>Balance</div><div>Interest</div><div>Growth</div></div>
+    ${rows}
+    <div style="display:flex;justify-content:space-between;padding:10px 0 0;border-top:1px solid var(--border2);margin-top:6px;font-size:12px;font-weight:700">
+      <span style="color:var(--text2)">${totalPer} periods total</span>
+      <span style="color:var(--gold2);font-family:'DM Mono',monospace">${fmtFull(balance)}</span>
+    </div>`;
+}
+
+// ─── INIT ────────────────────────────────────────────────
+(function initRateDisplay(){
+  document.getElementById('rate-22k').textContent='₹'+rates.k22.toLocaleString('en-IN');
+  document.getElementById('rate-18k').textContent='₹'+rates.k18.toLocaleString('en-IN');
+  document.getElementById('rate-pavan').textContent='₹'+rates.pavan.toLocaleString('en-IN');
+  const ss=document.getElementById('silver-strip');
+  if(ss&&rates.silver>0){ss.style.display='flex';document.getElementById('rate-silver').textContent='₹'+rates.silver.toLocaleString('en-IN');}
+  document.getElementById('rate-time').textContent=`AKGSMA · pre-loaded · fetching live… · next ${nextSlotLabel()}`;
+  document.getElementById('rate-change').textContent='● Fetching from akgsma.com…';
+  drawSparkline();
+})();
+
+fetchGoldRate().then(scheduleNextFetch);
+calc();
+initDateDisplay();
+calcClosing();
+calcRenew();
+window.addEventListener('resize',()=>{if(rateHistory.length>0) drawSparkline();});
+</script>
+</body>
+</html>
